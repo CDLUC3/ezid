@@ -3,9 +3,9 @@ echo "Creating logs directory..."
 LOG_DIR="../logs"
 mkdir -p "$LOG_DIR"
 
-# This environment variable is used to be sure the correct database (the test one) is used inside this script.
-# This will not interfere with external settings for it because it is not exported from this script.
-DJANGO_SETTINGS_MODULE=settings.tests
+# Use test settings for this script and its child commands.
+# Exporting here does not change the invoking shell's environment.
+export DJANGO_SETTINGS_MODULE=settings.tests
 
 # Keep the informational pages checkout available for local/test runs.
 INFO_PAGES_DIR="templates/info"
